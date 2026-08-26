@@ -53,15 +53,17 @@ export const skills = [
 ];
 
 export const projects = [
+
+    
   {
-    title: 'Vision-Language Image Captioning',
-    tagline: 'A lightweight vision-language model for image caption generation',
+    title: 'TurfTrack',
+    tagline: 'A secure full-stack booking platform with real-time management',
     description:
-      'Built a vision-language captioning system using DINO Swin-L visual features and a Cross-Attentive GRU decoder with token-level cross-attention and gated multimodal fusion. Improved CIDEr from 0.1200 to 0.2135 through ablation-driven architectural refinements.',
-    image: '/assets/captioning.png',
+      'Built a full-stack booking system with tentative reservations and auto-expiry to prevent double-booking. Integrated Razorpay payments with HMAC-SHA256 verification, real-time admin analytics, and OTP-based authentication with reliable fallback delivery.',
+    image: '/assets/turftrack.png',
     link: '#',
-    source: '#',
-    tech: ['PyTorch', 'MMDetection', 'Transformers', 'Flickr30k'],
+    source: 'https://github.com/Bichu0077/Turf-Track_fe',
+    tech: ['React', 'TypeScript', 'Node.js', 'Supabase', 'Razorpay'],
   },
 
   {
@@ -86,16 +88,18 @@ export const projects = [
     tech: ['React', 'TypeScript', 'FastAPI', 'PostgreSQL', 'Docker'],
   },
 
+
   {
-    title: 'TurfTrack',
-    tagline: 'A secure full-stack booking platform with real-time management',
+    title: 'Vision-Language Image Captioning',
+    tagline: 'A lightweight vision-language model for image caption generation',
     description:
-      'Built a full-stack booking system with tentative reservations and auto-expiry to prevent double-booking. Integrated Razorpay payments with HMAC-SHA256 verification, real-time admin analytics, and OTP-based authentication with reliable fallback delivery.',
-    image: '/assets/turftrack.png',
+      'Built a vision-language captioning system using DINO Swin-L visual features and a Cross-Attentive GRU decoder with token-level cross-attention and gated multimodal fusion. Improved CIDEr from 0.1200 to 0.2135 through ablation-driven architectural refinements.',
+    image: '/assets/captioning.png',
     link: '#',
-    source: 'https://github.com/Bichu0077/Turf-Track_fe',
-    tech: ['React', 'TypeScript', 'Node.js', 'Supabase', 'Razorpay'],
+    source: '#',
+    tech: ['PyTorch', 'MMDetection', 'Transformers', 'Flickr30k'],
   },
+
 
   {
     title: 'Thermal Fault Detection',
