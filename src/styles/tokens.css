@@ -1,0 +1,323 @@
+/*
+ * Design tokens. The palettes are scientific colour maps: dark and light use
+ * inferno (the thermal-camera map), signal uses viridis. Themes are set via
+ * data-theme on <html> (by the inline script in public/index.html and
+ * ThemeProvider); with no attribute, the OS colour scheme picks dark or light.
+ *
+ * Heat steps: any element with data-heat="1".."5" becomes a band in that step
+ * of the map and re-points --bg, --ink, --muted, --surface and the accents, so
+ * components inside it need no variants. Dark and signal warm up down the page;
+ * light runs the same map in reverse.
+ *
+ * Contrast (WCAG AA), measured: --ink and --muted are at least 4.8:1 on their
+ * own --bg in every theme and step; accents are at least 4.7:1 on the base --bg
+ * and --surface. Re-measure when changing a colour.
+ */
+
+:root,
+[data-theme='dark'] {
+  --bg: #1c0826;
+  --surface: #2c1239;
+  --ink: #fcf6b1;
+  --muted: #c7aebd;
+  --line: #4d2a58;
+  --accent: #fba40a;
+  --accent-2: #fcf6b1;
+  --accent-3: #ff7a55;
+  --accent-4: #dc92e4;
+  --accent-text: #fba40a;
+  --accent-2-text: #fcf6b1;
+  --accent-3-text: #ff7a55;
+  --accent-4-text: #dc92e4;
+  --hot: #fba40a;
+  --on-hot: #1c0826;
+  color-scheme: dark;
+  --h1-bg: #5c126e;
+  --h1-ink: #fcf6b1;
+  --h1-muted: #e9cbd9;
+  --h1-surface: #4a0c59;
+  --h1-hot: #fba40a;
+  --h1-on-hot: #1c0826;
+  --h2-bg: #a52c60;
+  --h2-ink: #fff9dc;
+  --h2-muted: #ffe0d6;
+  --h2-surface: #8a2150;
+  --h2-hot: #fcf6b1;
+  --h2-on-hot: #1c0826;
+  --h3-bg: #ea6135;
+  --h3-ink: #1c0826;
+  --h3-muted: #33103a;
+  --h3-surface: #f0825d;
+  --h3-hot: #fcf6b1;
+  --h3-on-hot: #1c0826;
+  --h4-bg: #fba40a;
+  --h4-ink: #1c0826;
+  --h4-muted: #4a1a3c;
+  --h4-surface: #fcb63b;
+  --h4-hot: #5c126e;
+  --h4-on-hot: #fcf6b1;
+  --h5-bg: #fcf6b1;
+  --h5-ink: #1c0826;
+  --h5-muted: #5a3550;
+  --h5-surface: #fdf9cb;
+  --h5-hot: #a52c60;
+  --h5-on-hot: #fff9dc;
+  --map-0: #1c0826;
+  --map-1: #5c126e;
+  --map-2: #a52c60;
+  --map-3: #ea6135;
+  --map-4: #fba40a;
+  --map-5: #fcf6b1;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    --bg: #ffffff;
+    --surface: #f6eff7;
+    --ink: #1c0826;
+    --muted: #67506f;
+    --line: #d9c9dd;
+    --accent: #a52c60;
+    --accent-2: #5c126e;
+    --accent-3: #c4381a;
+    --accent-4: #8a5200;
+    --accent-text: #a52c60;
+    --accent-2-text: #5c126e;
+    --accent-3-text: #c4381a;
+    --accent-4-text: #8a5200;
+    --hot: #a52c60;
+    --on-hot: #ffffff;
+    color-scheme: light;
+    --h1-bg: #fcf6b1;
+    --h1-ink: #1c0826;
+    --h1-muted: #5a3550;
+    --h1-surface: #fdf9cb;
+    --h1-hot: #a52c60;
+    --h1-on-hot: #fff9dc;
+    --h2-bg: #fba40a;
+    --h2-ink: #1c0826;
+    --h2-muted: #4a1a3c;
+    --h2-surface: #fcb63b;
+    --h2-hot: #5c126e;
+    --h2-on-hot: #fcf6b1;
+    --h3-bg: #ea6135;
+    --h3-ink: #1c0826;
+    --h3-muted: #33103a;
+    --h3-surface: #f0825d;
+    --h3-hot: #fcf6b1;
+    --h3-on-hot: #1c0826;
+    --h4-bg: #a52c60;
+    --h4-ink: #fff9dc;
+    --h4-muted: #ffe0d6;
+    --h4-surface: #8a2150;
+    --h4-hot: #fcf6b1;
+    --h4-on-hot: #1c0826;
+    --h5-bg: #5c126e;
+    --h5-ink: #fcf6b1;
+    --h5-muted: #e9cbd9;
+    --h5-surface: #4a0c59;
+    --h5-hot: #fba40a;
+    --h5-on-hot: #1c0826;
+    --map-0: #1c0826;
+    --map-1: #5c126e;
+    --map-2: #a52c60;
+    --map-3: #ea6135;
+    --map-4: #fba40a;
+    --map-5: #fcf6b1;
+  }
+}
+
+[data-theme='light'] {
+  --bg: #ffffff;
+  --surface: #f6eff7;
+  --ink: #1c0826;
+  --muted: #67506f;
+  --line: #d9c9dd;
+  --accent: #a52c60;
+  --accent-2: #5c126e;
+  --accent-3: #c4381a;
+  --accent-4: #8a5200;
+  --accent-text: #a52c60;
+  --accent-2-text: #5c126e;
+  --accent-3-text: #c4381a;
+  --accent-4-text: #8a5200;
+  --hot: #a52c60;
+  --on-hot: #ffffff;
+  color-scheme: light;
+  --h1-bg: #fcf6b1;
+  --h1-ink: #1c0826;
+  --h1-muted: #5a3550;
+  --h1-surface: #fdf9cb;
+  --h1-hot: #a52c60;
+  --h1-on-hot: #fff9dc;
+  --h2-bg: #fba40a;
+  --h2-ink: #1c0826;
+  --h2-muted: #4a1a3c;
+  --h2-surface: #fcb63b;
+  --h2-hot: #5c126e;
+  --h2-on-hot: #fcf6b1;
+  --h3-bg: #ea6135;
+  --h3-ink: #1c0826;
+  --h3-muted: #33103a;
+  --h3-surface: #f0825d;
+  --h3-hot: #fcf6b1;
+  --h3-on-hot: #1c0826;
+  --h4-bg: #a52c60;
+  --h4-ink: #fff9dc;
+  --h4-muted: #ffe0d6;
+  --h4-surface: #8a2150;
+  --h4-hot: #fcf6b1;
+  --h4-on-hot: #1c0826;
+  --h5-bg: #5c126e;
+  --h5-ink: #fcf6b1;
+  --h5-muted: #e9cbd9;
+  --h5-surface: #4a0c59;
+  --h5-hot: #fba40a;
+  --h5-on-hot: #1c0826;
+  --map-0: #1c0826;
+  --map-1: #5c126e;
+  --map-2: #a52c60;
+  --map-3: #ea6135;
+  --map-4: #fba40a;
+  --map-5: #fcf6b1;
+}
+
+[data-theme='signal'] {
+  --bg: #170a35;
+  --surface: #251650;
+  --ink: #f3f7c4;
+  --muted: #b3aed0;
+  --line: #43326f;
+  --accent: #fde725;
+  --accent-2: #5ec962;
+  --accent-3: #ff8a70;
+  --accent-4: #6fc6dc;
+  --accent-text: #fde725;
+  --accent-2-text: #5ec962;
+  --accent-3-text: #ff8a70;
+  --accent-4-text: #6fc6dc;
+  --hot: #fde725;
+  --on-hot: #170a35;
+  color-scheme: dark;
+  --h1-bg: #3b4a8a;
+  --h1-ink: #f3f7c4;
+  --h1-muted: #d5dcee;
+  --h1-surface: #303d75;
+  --h1-hot: #90d743;
+  --h1-on-hot: #170a35;
+  --h2-bg: #1c6f78;
+  --h2-ink: #f6fbd0;
+  --h2-muted: #d9eee6;
+  --h2-surface: #165a62;
+  --h2-hot: #fde725;
+  --h2-on-hot: #170a35;
+  --h3-bg: #35b779;
+  --h3-ink: #170a35;
+  --h3-muted: #20123f;
+  --h3-surface: #5dc794;
+  --h3-hot: #f6fbd0;
+  --h3-on-hot: #170a35;
+  --h4-bg: #90d743;
+  --h4-ink: #170a35;
+  --h4-muted: #2b1c52;
+  --h4-surface: #a6df68;
+  --h4-hot: #3b4a8a;
+  --h4-on-hot: #f3f7c4;
+  --h5-bg: #fde725;
+  --h5-ink: #170a35;
+  --h5-muted: #443768;
+  --h5-surface: #fdec51;
+  --h5-hot: #3b4a8a;
+  --h5-on-hot: #f3f7c4;
+  --map-0: #170a35;
+  --map-1: #3b4a8a;
+  --map-2: #1c6f78;
+  --map-3: #35b779;
+  --map-4: #90d743;
+  --map-5: #fde725;
+}
+
+[data-heat='1'] {
+  --bg: var(--h1-bg);
+  --ink: var(--h1-ink);
+  --muted: var(--h1-muted);
+  --surface: var(--h1-surface);
+  --hot: var(--h1-hot);
+  --on-hot: var(--h1-on-hot);
+}
+
+[data-heat='2'] {
+  --bg: var(--h2-bg);
+  --ink: var(--h2-ink);
+  --muted: var(--h2-muted);
+  --surface: var(--h2-surface);
+  --hot: var(--h2-hot);
+  --on-hot: var(--h2-on-hot);
+}
+
+[data-heat='3'] {
+  --bg: var(--h3-bg);
+  --ink: var(--h3-ink);
+  --muted: var(--h3-muted);
+  --surface: var(--h3-surface);
+  --hot: var(--h3-hot);
+  --on-hot: var(--h3-on-hot);
+}
+
+[data-heat='4'] {
+  --bg: var(--h4-bg);
+  --ink: var(--h4-ink);
+  --muted: var(--h4-muted);
+  --surface: var(--h4-surface);
+  --hot: var(--h4-hot);
+  --on-hot: var(--h4-on-hot);
+}
+
+[data-heat='5'] {
+  --bg: var(--h5-bg);
+  --ink: var(--h5-ink);
+  --muted: var(--h5-muted);
+  --surface: var(--h5-surface);
+  --hot: var(--h5-hot);
+  --on-hot: var(--h5-on-hot);
+}
+
+[data-heat] {
+  --line: color-mix(in srgb, var(--ink) 45%, var(--bg));
+  --accent: var(--ink);
+  --accent-2: var(--ink);
+  --accent-3: var(--ink);
+  --accent-4: var(--ink);
+  --accent-text: var(--ink);
+  --accent-2-text: var(--ink);
+  --accent-3-text: var(--ink);
+  --accent-4-text: var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+}
+
+/* Declared on every scope that re-points its inputs, so they resolve locally. */
+:root,
+[data-heat] {
+  --label-fill: var(--accent-2-text);
+  --label-ink: var(--bg);
+  --button-fill: var(--accent-text);
+  --button-ink: var(--bg);
+  --detect-stroke: var(--accent-2);
+}
+
+:root {
+  --detect-stroke-width: 2px;
+  --detect-corner: 14px;
+  --detect-label-size: 13px;
+
+  --font-display: 'Mona Sans', system-ui, sans-serif;
+  --font-body: 'Mona Sans', system-ui, sans-serif;
+  /* Code and simulated program output only (the demos). */
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --nav-height: 4rem;
+  --gutter: clamp(1.125rem, 4vw, 3.5rem);
+  --max-width: 85rem;
+}

@@ -1,0 +1,95 @@
+.figure {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--surface);
+}
+
+.figure text {
+  font-family: var(--font-body);
+  font-size: 21px;
+  font-weight: 600;
+  fill: var(--ink);
+}
+
+.figure .small {
+  font-size: 19px;
+  font-weight: 550;
+}
+
+.figure .strong {
+  font-weight: 750;
+}
+
+.figure .big {
+  font-size: 38px;
+  font-weight: 700;
+}
+
+.figure .huge {
+  font-size: 64px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.figure .onHot {
+  fill: var(--on-hot);
+}
+
+.figure .onInk {
+  fill: var(--bg);
+}
+
+.hot {
+  fill: var(--hot);
+}
+
+.ink {
+  fill: var(--ink);
+}
+
+.outline,
+.outlineHot,
+.dashed,
+.boxOnHot,
+.scratch,
+.scratchDim,
+.thin,
+.thick {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 4;
+}
+
+.outlineHot {
+  stroke: var(--hot);
+  stroke-width: 7;
+}
+
+.dashed {
+  stroke-width: 3;
+  stroke-dasharray: 9 8;
+}
+
+.boxOnHot,
+.scratch {
+  stroke: var(--on-hot);
+}
+
+.scratch,
+.scratchDim {
+  stroke-width: 5;
+}
+
+.scratchDim {
+  stroke: var(--surface);
+  opacity: 0.3;
+}
+
+.thin {
+  stroke-width: 2;
+}
+
+.thick {
+  stroke-width: 5;
+}

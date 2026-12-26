@@ -1,0 +1,81 @@
+.work {
+  padding-top: clamp(4rem, 9vw, 7rem);
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.chips,
+.views {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip,
+.viewButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0 0.9rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 550;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.viewButton {
+  border-radius: 999px;
+}
+
+.chip:hover,
+.viewButton:hover {
+  color: var(--ink);
+  border-color: var(--muted);
+}
+
+/* Pressed state uses the label-chip pairing, which passes 4.5:1 in every theme. */
+.chip[aria-pressed='true'],
+.viewButton[aria-pressed='true'] {
+  border-color: var(--label-fill);
+  background: var(--label-fill);
+  color: var(--label-ink);
+}
+
+.count {
+  opacity: 0.7;
+}
+
+.status {
+  margin: 1.25rem 0 2.5rem;
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.bands {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tableWrap {
+  padding-bottom: clamp(3rem, 8vw, 6rem);
+}

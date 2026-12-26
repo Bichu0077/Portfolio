@@ -1,0 +1,46 @@
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 28rem;
+  margin: 0;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.picker {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.pickerLegend {
+  float: left;
+  margin-right: 0.5rem;
+  padding: 0;
+  color: var(--muted);
+}
+
+.option {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.option input {
+  accent-color: var(--accent-2);
+}
+
+.note {
+  margin: 0.75rem 0 0;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}

@@ -1,0 +1,115 @@
+.band {
+  padding: clamp(3.5rem, 8vw, 7rem) 0;
+}
+
+.compact {
+  padding: 0;
+}
+
+/* Positioned so the title link's ::after can cover the whole row. */
+.inner {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.meta {
+  margin: 0 0 0.75rem;
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.title {
+  margin: 0;
+  font-size: clamp(2.1rem, 4.1vw, 4rem);
+}
+
+.link {
+  text-decoration: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.inner:hover .link,
+.link:focus-visible {
+  text-decoration: underline;
+  text-decoration-thickness: 0.07em;
+  text-underline-offset: 0.12em;
+}
+
+.summary {
+  max-width: 52ch;
+  margin: 1.25rem 0 0;
+  font-size: 1.1rem;
+}
+
+.stack {
+  margin: 1rem 0 0;
+  color: var(--muted);
+}
+
+/* Same ratio as the case-study header, so the morph scales without distorting. */
+.cover {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+}
+
+.compact .inner {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 15rem);
+  padding-block: 2rem;
+}
+
+/* Rule between neighbouring rows, inset to the text column. */
+.compact .inner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: var(--gutter);
+  left: var(--gutter);
+  height: 2px;
+  background: var(--ink);
+}
+
+/* No rule where the band's own colour edge already separates the rows. */
+.band + .compact .inner::before {
+  display: none;
+}
+
+.compact .title {
+  font-size: clamp(1.5rem, 2.6vw, 2.4rem);
+}
+
+.compact .meta {
+  margin-bottom: 0.4rem;
+}
+
+.compact .summary {
+  max-width: 70ch;
+  margin-top: 0.75rem;
+  font-size: 1rem;
+}
+
+.compact .stack {
+  margin-top: 0.4rem;
+}
+
+@media (max-width: 52rem) {
+  .inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .compact .inner {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 7rem);
+    align-items: start;
+    gap: 1rem;
+  }
+}

@@ -1,0 +1,72 @@
+.contact {
+  padding: clamp(4rem, 10vw, 7rem) 0 clamp(5rem, 12vw, 8rem);
+}
+
+.inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.lead {
+  max-width: 40rem;
+  margin: -1.25rem 0 2rem;
+  font-size: 1.1rem;
+  color: var(--muted);
+}
+
+.cta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.5rem;
+}
+
+.email {
+  max-width: 100%;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 5.4vw, 5rem);
+  font-stretch: 112%;
+  font-weight: 750;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  text-decoration-thickness: 3px;
+  text-underline-offset: 0.15em;
+  overflow-wrap: anywhere;
+}
+
+.email:hover {
+  color: var(--hot);
+}
+
+.copy,
+.link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1rem;
+  border: 2px solid var(--ink);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.copy:hover,
+.link:hover {
+  background: var(--ink);
+  color: var(--bg);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}

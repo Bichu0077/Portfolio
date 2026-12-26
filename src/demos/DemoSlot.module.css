@@ -1,0 +1,16 @@
+/* Reserve roughly a demo's height so mounting it doesn't shift the page much. */
+.slot {
+  min-height: 28rem;
+}
+
+.loading {
+  display: grid;
+  place-items: center;
+  min-height: 28rem;
+  margin: 0;
+  border: 1px dashed var(--line);
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--muted);
+}
