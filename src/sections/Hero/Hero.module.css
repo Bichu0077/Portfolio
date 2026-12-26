@@ -1,0 +1,155 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  min-height: calc(100svh - var(--nav-height));
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+  /* Lines the text up with the centred page column on very wide screens. */
+  padding: clamp(1.75rem, 5vh, 3.5rem) clamp(1.5rem, 4vw, 4rem) clamp(1.75rem, 5vh, 3rem)
+    max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+}
+
+.role {
+  margin: 0.4rem 0 0;
+  color: var(--muted);
+}
+
+.tagline {
+  max-width: 13ch;
+  margin: 0;
+  font-size: clamp(2.6rem, min(6.1vw, 11vh), 6rem);
+  font-stretch: 112%;
+  font-weight: 750;
+  letter-spacing: -0.03em;
+  line-height: 1;
+}
+
+.word {
+  transition: color 0.25s var(--ease-out);
+}
+
+.attending .word {
+  color: color-mix(in srgb, var(--ink) 72%, var(--bg));
+}
+
+.attending .active {
+  color: var(--hot);
+}
+
+.ctas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1.75rem;
+}
+
+.primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 3.25rem;
+  padding: 0 1.5rem;
+  border-radius: 999px;
+  background: var(--button-fill);
+  color: var(--button-ink);
+  font-weight: 700;
+  text-decoration: none;
+  transition: transform 0.16s var(--ease-out);
+}
+
+.primary:active,
+.replay:active {
+  transform: scale(0.97);
+}
+
+.link {
+  padding: 0.6rem 0;
+  font-weight: 550;
+}
+
+.link:hover {
+  color: var(--accent-text);
+}
+
+.note {
+  max-width: 46ch;
+  margin: 1.25rem 0 0;
+  font-size: 0.95rem;
+  color: var(--muted);
+}
+
+.photoFrame {
+  position: relative;
+  overflow: hidden;
+  background: var(--surface);
+}
+
+/* attention.js draws with the same crop: cover, 50% 30%. */
+.photo,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.photo {
+  object-fit: cover;
+  object-position: 50% 30%;
+}
+
+.canvas {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.5s var(--ease-out);
+}
+
+.canvas[data-ready] {
+  opacity: 1;
+}
+
+.replay {
+  position: absolute;
+  right: 1rem;
+  bottom: 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0 1.1rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--bg);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.16s var(--ease-out);
+}
+
+@media (max-width: 52rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 0;
+  }
+
+  .copy {
+    gap: 1.75rem;
+    padding-inline: var(--gutter);
+  }
+
+  .photoFrame {
+    height: min(68svh, 130vw);
+  }
+}

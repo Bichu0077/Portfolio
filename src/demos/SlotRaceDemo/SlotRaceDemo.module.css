@@ -1,0 +1,259 @@
+.toggle,
+.range {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+}
+
+.toggle input {
+  width: 1.1rem;
+  height: 1.1rem;
+  accent-color: var(--accent-2);
+}
+
+.range input {
+  width: 8rem;
+  accent-color: var(--accent-2);
+}
+
+.range input:disabled {
+  opacity: 0.4;
+}
+
+.rangeValue {
+  min-width: 2.5ch;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Users */
+.users {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9rem), 1fr));
+  gap: 0.75rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.user {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.65rem 0.8rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  transition: border-color 0.2s ease;
+}
+
+.avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  background: var(--line);
+  font-family: var(--font-mono);
+  font-weight: 500;
+}
+
+.userName {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.userNote {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.holding,
+.paying {
+  border-color: var(--accent-4);
+}
+
+.holding .userNote,
+.paying .userNote {
+  color: var(--accent-4-text);
+}
+
+.confirmed {
+  border-color: var(--accent-2);
+}
+
+.confirmed .userNote {
+  color: var(--accent-2-text);
+}
+
+.rejected,
+.lost,
+.double {
+  border-color: var(--accent-3);
+}
+
+.rejected .userNote,
+.lost .userNote,
+.double .userNote {
+  color: var(--accent-3-text);
+}
+
+/* Slots */
+.slots {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 0.5rem;
+  margin: 2.25rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.slot {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  min-height: 5.25rem;
+  padding: 0.55rem 0.6rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+}
+
+.slotTime {
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.slotState {
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+
+.slotDetail {
+  font-size: 0.82rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.target {
+  border-color: var(--muted);
+}
+
+.target.held {
+  border-color: var(--accent-4);
+}
+
+.target.held .slotState,
+.target.held .slotDetail {
+  color: var(--accent-4-text);
+}
+
+.target.booked {
+  border-color: var(--accent-2);
+}
+
+.target.booked .slotState {
+  color: var(--accent-2-text);
+}
+
+/* The conflict state recolours the detection box and its chip too. */
+.target.double {
+  --detect-stroke: var(--accent-3);
+  --label-fill: var(--accent-3-text);
+
+  border-color: var(--accent-3);
+  background: color-mix(in srgb, var(--accent-3) 10%, var(--bg));
+}
+
+.target.double .slotState,
+.target.double .slotDetail {
+  color: var(--accent-3-text);
+}
+
+.ttlBar {
+  display: block;
+  height: 3px;
+  margin-top: auto;
+  overflow: hidden;
+  background: var(--line);
+}
+
+.ttlBar span {
+  display: block;
+  height: 100%;
+  background: var(--accent-4);
+}
+
+.conflict {
+  margin: 1.25rem 0 0;
+  padding: 0.8rem 1rem;
+  border-left: 3px solid var(--accent-3);
+  background: color-mix(in srgb, var(--accent-3) 8%, transparent);
+  font-size: 0.9rem;
+}
+
+.conflict strong {
+  color: var(--accent-3-text);
+}
+
+/* Server log */
+.logWrap {
+  margin-top: 1.5rem;
+}
+
+.logTitle {
+  margin: 0 0 0.4rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  color: var(--muted);
+}
+
+.log {
+  display: grid;
+  align-content: start;
+  gap: 0.2rem;
+  min-height: 7.5rem;
+  margin: 0;
+  padding: 0.75rem;
+  border-radius: 4px;
+  background: var(--bg);
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.logTime,
+.logEmpty {
+  color: var(--muted);
+}
+
+.logHold {
+  color: var(--accent-4-text);
+}
+
+.logOk {
+  color: var(--accent-2-text);
+}
+
+.logAlert {
+  color: var(--accent-3-text);
+}
+
+@media (max-width: 30rem) {
+  .slots {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .edge {
+    display: none;
+  }
+}

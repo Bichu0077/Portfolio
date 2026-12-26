@@ -1,0 +1,16 @@
+/*
+ * popLayout positions the exiting page absolutely inside <main>. `overflow: clip`
+ * keeps it from spilling over the footer when it's taller than the new page;
+ * unlike `hidden`, it doesn't create a scroll container.
+ */
+.main {
+  position: relative;
+  overflow: clip;
+  /* Holds the footer below the fold while a lazy page loads. */
+  min-height: calc(100svh - var(--nav-height));
+}
+
+.page {
+  position: relative;
+  background: var(--bg);
+}

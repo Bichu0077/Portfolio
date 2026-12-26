@@ -1,0 +1,110 @@
+/* Safety net only: columns are trimmed on narrow screens so the page never scrolls sideways. */
+.wrap {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table thead th {
+  padding: 0 0.75rem 0.75rem;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  font-weight: 500;
+  text-align: left;
+  color: var(--muted);
+}
+
+/* Positioned so the title link's ::after can cover the whole row. */
+.row {
+  position: relative;
+  border-bottom: 1px solid var(--line);
+  transition: background-color 0.2s ease;
+}
+
+.row:hover,
+.row:has(:focus-visible) {
+  background: var(--surface);
+}
+
+.row td,
+.row th {
+  padding: 0.95rem 0.75rem;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.link {
+  text-decoration: none;
+}
+
+.link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+
+.mono {
+  font-family: var(--font-body);
+  font-size: 0.95rem;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.stack {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.shipped {
+  color: var(--accent-2-text);
+}
+
+.ongoing {
+  color: var(--accent-4-text);
+}
+
+.published {
+  color: var(--accent-text);
+}
+
+.inlineYear {
+  display: none;
+}
+
+@media (max-width: 40rem) {
+  .stackCell,
+  .yearCell {
+    display: none;
+  }
+
+  .inlineYear {
+    display: block;
+    margin-top: 0.2rem;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 400;
+    color: var(--muted);
+  }
+
+  .table thead th,
+  .row td,
+  .row th {
+    padding-right: 0.5rem;
+    padding-left: 0.5rem;
+  }
+
+  .title {
+    font-size: 1rem;
+  }
+}
